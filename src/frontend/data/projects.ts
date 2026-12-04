@@ -13,7 +13,7 @@ export const projects: Project[] = [
     liveUrl: "https://ministries-of-edu-mohesr-ai-agent.vercel.app/",
   },
     {
-    title: "RAG-based AI Agent",
+    title: "Nebras Open Finance Agent",
     description:
         "Started as a side project and evolved into a production-grade AI agent built on a large-scale knowledge base containing thousands of documents. Implemented retrieval-augmented generation (RAG), reranking pipelines, and semantic caching for improved response quality and latency. Currently used by 30–40 active users and growing.",
     liveUrl : 'https://open-finance-ai-agent.vercel.app/'
