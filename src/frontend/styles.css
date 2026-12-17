@@ -172,6 +172,8 @@ body {
   bottom: 24px;
   z-index: 20;
   display: flex;
+  width: max-content;
+  max-width: calc(100% - 16px);
   align-items: center;
   gap: 10px;
   padding: 10px;
@@ -199,12 +201,25 @@ body {
 }
 
 .dock-item:hover {
-  width: 96px;
   background: rgba(255, 255, 255, 0.1);
   transform: translateY(-4px);
 }
 
-.dock-icon img {
+@media (hover: hover) and (min-width: 420px) {
+  .dock-item:hover {
+    width: 96px;
+  }
+}
+
+@media (max-width: 364px) {
+  .floating-dock {
+    gap: 4px;
+    padding: 8px;
+  }
+}
+
+.dock-icon img,
+.dock-icon svg {
   width: 20px;
   height: 20px;
   display: block;
@@ -228,7 +243,8 @@ body {
   white-space: nowrap;
 }
 
-.dock-item:hover .dock-label {
+.dock-item:hover .dock-label,
+.dock-item:focus-visible .dock-label {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
