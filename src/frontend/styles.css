@@ -16,7 +16,7 @@ html {
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-  background: #080808;
+  background: #070d16;
   color: #f5f5f5;
 }
 
@@ -39,7 +39,7 @@ body {
 
 .hero p {
   margin: 14px 0 0;
-  color: #a1a1aa;
+  color: #adcde6;
   font-size: 18px;
 }
 
@@ -178,8 +178,8 @@ body {
   gap: 10px;
   padding: 10px;
   transform: translateX(-50%);
-  background: rgba(24, 24, 27, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 34, 52, 0.82);
+  border: 1px solid rgba(173, 219, 255, 0.22);
   border-radius: 999px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(18px);
@@ -382,4 +382,80 @@ body {
 .work-content .work-period {
   color: #9ca3af;
   font-size: 15px;
+}
+
+body::before,
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  content: "";
+  background: radial-gradient(ellipse at 75% 0%, #183551, transparent 72%);
+}
+
+.snowfall {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black, #0005 28% 72%, black);
+}
+
+.snowfall span {
+  position: absolute;
+  top: -8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e2f5ff;
+  box-shadow: 0 0 5px #b5e1ff99;
+  animation: snow-drift linear infinite;
+}
+
+.snowfall span:nth-child(even) {
+  --sway: -26px;
+}
+
+@keyframes snow-drift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(var(--sway, 32px), 33lvh); }
+  67% { transform: translate(-10px, 67lvh); }
+  100% { transform: translate(18px, calc(100lvh + 16px)); }
+}
+
+.snow-toggle {
+  position: absolute;
+  top: 14px;
+  right: max(16px, (100% - 760px) / 2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #abdcff38;
+  border-radius: 50%;
+  background: #112033;
+  color: #8b9caf;
+  cursor: pointer;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  color: #c5ecff;
+  background: #91d6ff1c;
+  box-shadow: 0 0 22px #81cfff1f;
+}
+
+.snow-toggle:hover,
+.snow-toggle:focus-visible {
+  border-color: #bde8ff;
+}
+
+@media (max-width: 640px) {
+  .snowfall span:nth-child(n + 39) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { animation: none; }
 }

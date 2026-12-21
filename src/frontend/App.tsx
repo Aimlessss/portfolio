@@ -1,3 +1,4 @@
+import Snowfall from "./components/Snowfall";
 import BlogTimeline from "./components/BlogTimeline";
 import ProjectCard from "./components/ProjectCard";
 import Section from "./components/Section";
@@ -12,6 +13,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 function App() {
   return (
     <>
+    <Snowfall />
     <main className="page-shell">
       <Section className="hero fade-in">
         <h1>hi, atharva here</h1>
