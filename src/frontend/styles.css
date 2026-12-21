@@ -523,26 +523,6 @@ body {
   26%, 100% { transform: translate(-380%, -86%) scale(.44) rotate(16deg); }
 }
 
-.surfer-torso {
-  transform-origin: 54px 55px;
-  animation: lean 28s infinite;
-}
-
-@keyframes lean {
-  0%, 11%, 18% { transform: rotate(0); }
-  22%, 100% { transform: rotate(-31deg) scaleY(.82); }
-}
-
-.surfer-arm {
-  transform-origin: 36px 30px;
-  animation: reach 28s infinite;
-}
-
-@keyframes reach {
-  0%, 17% { transform: rotate(0); }
-  22%, 100% { transform: rotate(86deg); }
-}
-
 .speed-ink {
   transform-origin: 75px 98px;
   animation: speed-lines 28s infinite;
