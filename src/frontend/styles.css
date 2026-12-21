@@ -178,8 +178,8 @@ body {
   gap: 10px;
   padding: 10px;
   transform: translateX(-50%);
-  background: rgba(18, 34, 52, 0.82);
-  border: 1px solid rgba(173, 219, 255, 0.22);
+  background: rgba(24, 24, 27, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(18px);
@@ -454,7 +454,7 @@ body {
   display: block;
   width: clamp(146px, 18vw, 222px);
   margin: 6px 0;
-  animation: fly-across 28s linear infinite;
+  animation: fly-across 28s linear 9s infinite backwards;
 }
 
 @keyframes fly-across {
@@ -484,6 +484,71 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sleigh-flight, .snowfall { display: none; }
+  .surfer-track, .sleigh-flight, .snowfall { display: none; }
   .dock-snow { animation: none; }
+}
+
+.dock-item[aria-label="GitHub"] img {
+  filter: brightness(0) invert(1);
+}
+
+#root { overflow-x: clip; }
+
+/* The track follows the intro text even when the heading wraps. */
+.surfer-track {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.surfer {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(76px, 9vw, 106px);
+  overflow: visible;
+  animation: surf-pass 28s infinite;
+}
+
+/* Approach from the distance, coast, then accelerate out of frame. */
+@keyframes surf-pass {
+  0%, 3% { transform: translate(102vw, -88%) scale(.22) rotate(18deg); }
+  11% { transform: translate(calc(72vw - 50%), -45%) scale(.86) rotate(-9deg); }
+  18% { transform: translate(calc(58vw - 50%), -52%) scale(.94); }
+  21% { transform: translate(calc(54vw - 50%), -47%) scale(.88) rotate(-6deg); animation-timing-function: ease-in; }
+  26%, 100% { transform: translate(-380%, -86%) scale(.44) rotate(16deg); }
+}
+
+.surfer-torso {
+  transform-origin: 54px 55px;
+  animation: lean 28s infinite;
+}
+
+@keyframes lean {
+  0%, 11%, 18% { transform: rotate(0); }
+  22%, 100% { transform: rotate(-31deg) scaleY(.82); }
+}
+
+.surfer-arm {
+  transform-origin: 36px 30px;
+  animation: reach 28s infinite;
+}
+
+@keyframes reach {
+  0%, 17% { transform: rotate(0); }
+  22%, 100% { transform: rotate(86deg); }
+}
+
+.speed-ink {
+  transform-origin: 75px 98px;
+  animation: speed-lines 28s infinite;
+}
+
+@keyframes speed-lines {
+  0%, 10%, 20%, 26%, 100% { opacity: 0; transform: scaleX(.1); }
+  6%, 23%, 25% { opacity: .9; transform: scaleX(1); }
 }

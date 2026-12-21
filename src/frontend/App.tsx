@@ -1,3 +1,4 @@
+import SilverSurfer from "./components/SilverSurfer";
 import Snowfall from "./components/Snowfall";
 import BlogTimeline from "./components/BlogTimeline";
 import ProjectCard from "./components/ProjectCard";
@@ -18,6 +19,7 @@ function App() {
       <Section className="hero fade-in">
         <h1>hi, atharva here</h1>
         <p>love building stuff.</p>
+        <SilverSurfer />
       </Section>
 
       <Section className="section fade-in delay-1">
