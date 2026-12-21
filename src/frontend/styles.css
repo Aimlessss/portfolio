@@ -441,6 +441,7 @@ body {
   to { transform: scaleY(1); }
 }
 
+.comet-flight,
 .sleigh-flight {
   position: absolute;
   top: 2px;
@@ -484,6 +485,23 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sleigh-flight, .snowfall { display: none; }
+  .comet-flight, .sleigh-flight, .snowfall { display: none; }
   .dock-snow { animation: none; }
+}
+
+/* Use the second half of the sleigh cycle for the return trip. */
+.comet-flight svg {
+  display: block;
+  width: clamp(119px, 15vw, 180px);
+  margin: 7px 0;
+  transform-origin: 23% 55%;
+  animation: comet-pass 28s linear infinite;
+}
+
+@keyframes comet-pass {
+  0%, 50% { transform: translate(calc(100vw + 12px), 0); }
+  60% { transform: translate(calc(75vw - 25%), 5px) rotate(3deg); }
+  70% { transform: translate(calc(50vw - 50%), -5px) rotate(0deg); }
+  80% { transform: translate(calc(25vw - 75%), 5px) rotate(-3deg); }
+  90%, 100% { transform: translate(calc(-100% - 12px), 0); }
 }

@@ -1,3 +1,5 @@
+import CometRider from "./CometRider";
+
 // Negative delays start the scene with snow already in the air.
 const flakes = Array.from({ length: 112 }, () => {
   const depth = Math.random();
@@ -17,6 +19,7 @@ export default function Snowfall() {
       <div className="snowfall" aria-hidden="true">
         {flakes.map((style, index) => <span key={index} style={style} />)}
       </div>
+      <CometRider />
       <div className="sleigh-flight" aria-hidden="true">
         <svg viewBox="0 0 230 68" strokeLinecap="round" strokeLinejoin="round">
           <defs>
