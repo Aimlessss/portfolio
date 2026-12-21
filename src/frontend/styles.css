@@ -227,7 +227,7 @@ body {
 }
 .dock-label {
   position: absolute;
-  top: -42px;
+  top: -50px;
   left: 50%;
   opacity: 0;
   pointer-events: none;
@@ -414,32 +414,6 @@ body {
   100% { transform: translate(18px, calc(100lvh + 16px)); }
 }
 
-.snow-toggle {
-  position: absolute;
-  top: 14px;
-  right: max(16px, (100% - 760px) / 2);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #abdcff38;
-  border-radius: 50%;
-  background: #112033;
-  color: #8b9caf;
-  cursor: pointer;
-}
-
-.snow-toggle[aria-pressed="true"] {
-  color: #c5ecff;
-  background: #91d6ff1c;
-  box-shadow: 0 0 22px #81cfff1f;
-}
-
-.snow-toggle:hover,
-.snow-toggle:focus-visible {
-  border-color: #bde8ff;
-}
-
 @media (max-width: 640px) {
   .snowfall span:nth-child(n + 39) {
     display: none;
@@ -449,4 +423,67 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-in { animation: none; }
+}
+
+.dock-snow {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 8px;
+  width: calc(100% - 16px);
+  height: 22px;
+  pointer-events: none;
+  transform-origin: 50% 72%;
+  animation: accumulate 36s ease-out both;
+}
+
+@keyframes accumulate {
+  from { transform: scaleY(.24); }
+  to { transform: scaleY(1); }
+}
+
+.sleigh-flight {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sleigh-flight svg {
+  display: block;
+  width: clamp(146px, 18vw, 222px);
+  margin: 6px 0;
+  animation: fly-across 28s linear infinite;
+}
+
+@keyframes fly-across {
+  0% { transform: translate(-100%, 0); }
+  12% { transform: translate(calc(25vw - 75%), -5px); }
+  24% { transform: translate(calc(50vw - 50%), 5px); }
+  36% { transform: translate(calc(75vw - 25%), -4px); }
+  48%, 100% { transform: translate(100vw, 0); }
+}
+
+.santa-wave {
+  transform-origin: 56px 34px;
+  animation: wave .55s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  to { transform: rotate(-26deg); }
+}
+
+.hooves {
+  transform-origin: 19px 31px;
+  animation: gallop .36s ease-in-out infinite alternate;
+}
+
+@keyframes gallop {
+  to { transform: rotate(15deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-flight, .snowfall { display: none; }
+  .dock-snow { animation: none; }
 }

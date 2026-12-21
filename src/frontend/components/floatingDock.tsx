@@ -69,6 +69,10 @@ const dockItems: DockItem[] = [
 function FloatingDock() {
   return (
     <nav className="floating-dock" aria-label="Quick links">
+      <svg className="dock-snow" viewBox="0 0 340 22" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#bdd5e7" d="M0 20Q9 8 34 9H306Q330 8 340 20Q320 15 305 16Q299 23 292 16L240 15Q234 21 228 16L79 16Q73 24 66 16L29 16Q14 16 0 20" />
+        <path fill="#f5fbff" d="M0 19Q9 9 24 9Q40 0 60 7Q77 4 95 9Q124 7 139 9Q161 2 184 7Q201 0 224 8Q246 6 260 9Q280 8 290 5Q309 3 318 10Q332 10 340 19Q322 14 309 14Q300 18 291 14Q237 12 211 15Q188 12 163 15Q130 12 102 15Q75 13 72 17Q67 13 54 14Q19 12 0 19" />
+      </svg>
       {dockItems.map((item) => (
         <a
           key={item.label}
